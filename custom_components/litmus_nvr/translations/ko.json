@@ -82,6 +82,15 @@
       },
       "all": {
         "name": "전체"
+      },
+      "fire": {
+        "name": "화재"
+      },
+      "fall": {
+        "name": "쓰러짐"
+      },
+      "loiter": {
+        "name": "배회"
       }
     },
     "sensor": {
@@ -155,7 +164,10 @@
               "text_person": "말로 정한 사람",
               "text_vehicle": "말로 정한 차량",
               "text_animal": "말로 정한 동물",
-              "sound": "소리"
+              "sound": "소리",
+              "event_fire": "화재",
+              "event_fall": "쓰러짐",
+              "event_loiter": "배회"
             }
           }
         }
