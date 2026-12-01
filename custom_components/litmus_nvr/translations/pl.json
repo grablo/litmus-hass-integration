@@ -91,6 +91,18 @@
       },
       "loiter": {
         "name": "Długie przebywanie"
+      },
+      "recording_stopped": {
+        "name": "Nagrywanie zatrzymane (brak miejsca)"
+      },
+      "storage_low": {
+        "name": "Kończy się miejsce na dysku"
+      },
+      "free_space_short": {
+        "name": "Minimalne wolne miejsce nieutrzymane"
+      },
+      "folders_missing": {
+        "name": "Brak folderu zapisu"
       }
     },
     "sensor": {
@@ -143,6 +155,12 @@
       },
       "detection_fps": {
         "name": "FPS wykrywania"
+      },
+      "storage_free": {
+        "name": "{folder} wolne miejsce"
+      },
+      "storage_used": {
+        "name": "{folder} zajęte"
       }
     },
     "event": {
@@ -192,6 +210,37 @@
       },
       "push": {
         "name": "Powiadomienia na telefon"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "PTZ w lewo"
+      },
+      "ptz_right": {
+        "name": "PTZ w prawo"
+      },
+      "ptz_up": {
+        "name": "PTZ w górę"
+      },
+      "ptz_down": {
+        "name": "PTZ w dół"
+      },
+      "ptz_zoom_in": {
+        "name": "PTZ przybliż"
+      },
+      "ptz_zoom_out": {
+        "name": "PTZ oddal"
+      },
+      "ptz_stop": {
+        "name": "PTZ stop"
+      },
+      "ptz_home": {
+        "name": "Przejdź do pozycji początkowej"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "Wstępnie ustawiony punkt"
       }
     }
   },

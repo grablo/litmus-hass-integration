@@ -55,6 +55,7 @@
       "unknown": "예기치 않은 오류"
     },
     "abort": {
+      "already_in_progress": "이미 구성 중입니다. 다시 시작하기 전에 기존 구성을 완료하세요.",
       "already_configured": "기기가 이미 구성되었습니다",
       "reauth_successful": "재인증에 성공했습니다",
       "unique_id_mismatch": "이 주소는 이제 다른 Litmus NVR입니다.",
@@ -91,6 +92,18 @@
       },
       "loiter": {
         "name": "배회"
+      },
+      "recording_stopped": {
+        "name": "공간 부족으로 녹화 중지"
+      },
+      "storage_low": {
+        "name": "저장 공간 부족"
+      },
+      "free_space_short": {
+        "name": "남겨 둘 여유 공간 부족"
+      },
+      "folders_missing": {
+        "name": "저장 폴더 없음"
       }
     },
     "sensor": {
@@ -143,6 +156,12 @@
       },
       "detection_fps": {
         "name": "감지 fps"
+      },
+      "storage_free": {
+        "name": "{folder} 남은 공간"
+      },
+      "storage_used": {
+        "name": "{folder} 사용량"
       }
     },
     "event": {
@@ -192,6 +211,37 @@
       },
       "push": {
         "name": "휴대폰 알림"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "PTZ 왼쪽"
+      },
+      "ptz_right": {
+        "name": "PTZ 오른쪽"
+      },
+      "ptz_up": {
+        "name": "PTZ 위쪽"
+      },
+      "ptz_down": {
+        "name": "PTZ 아래쪽"
+      },
+      "ptz_zoom_in": {
+        "name": "PTZ 확대"
+      },
+      "ptz_zoom_out": {
+        "name": "PTZ 축소"
+      },
+      "ptz_stop": {
+        "name": "PTZ 정지"
+      },
+      "ptz_home": {
+        "name": "원점으로 이동"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "PTZ 프리셋"
       }
     }
   },

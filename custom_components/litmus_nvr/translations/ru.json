@@ -55,6 +55,7 @@
       "unknown": "Непредвиденная ошибка"
     },
     "abort": {
+      "already_in_progress": "Настройка уже выполняется. Завершите текущую настройку, прежде чем начинать заново.",
       "already_configured": "Это устройство уже добавлено в Home Assistant",
       "reauth_successful": "Повторная аутентификация выполнена успешно",
       "unique_id_mismatch": "Теперь по этому адресу находится другой Litmus NVR.",
@@ -91,6 +92,18 @@
       },
       "loiter": {
         "name": "Длительное пребывание"
+      },
+      "recording_stopped": {
+        "name": "Запись остановлена (нет места)"
+      },
+      "storage_low": {
+        "name": "Заканчивается место на диске"
+      },
+      "free_space_short": {
+        "name": "Резерв свободного места не соблюдается"
+      },
+      "folders_missing": {
+        "name": "Папка хранения не найдена"
       }
     },
     "sensor": {
@@ -143,6 +156,12 @@
       },
       "detection_fps": {
         "name": "FPS обнаружения"
+      },
+      "storage_free": {
+        "name": "{folder}: свободно"
+      },
+      "storage_used": {
+        "name": "{folder}: занято"
       }
     },
     "event": {
@@ -192,6 +211,37 @@
       },
       "push": {
         "name": "Уведомления на телефон"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "PTZ влево"
+      },
+      "ptz_right": {
+        "name": "PTZ вправо"
+      },
+      "ptz_up": {
+        "name": "PTZ вверх"
+      },
+      "ptz_down": {
+        "name": "PTZ вниз"
+      },
+      "ptz_zoom_in": {
+        "name": "PTZ приблизить"
+      },
+      "ptz_zoom_out": {
+        "name": "PTZ отдалить"
+      },
+      "ptz_stop": {
+        "name": "PTZ стоп"
+      },
+      "ptz_home": {
+        "name": "Перейти в исходное положение"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "Предустановка PTZ"
       }
     }
   },

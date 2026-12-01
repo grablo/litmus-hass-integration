@@ -55,6 +55,7 @@
       "unknown": "予期しないエラー"
     },
     "abort": {
+      "already_in_progress": "現在、この設定はすでに進行中です。再度設定を開始する前に、現在の設定を完了させてください。",
       "already_configured": "デバイスはすでに設定されています",
       "reauth_successful": "再認証に成功しました",
       "unique_id_mismatch": "このアドレスは現在、別の Litmus NVR のものです。",
@@ -91,6 +92,18 @@
       },
       "loiter": {
         "name": "滞留"
+      },
+      "recording_stopped": {
+        "name": "録画停止（空き容量不足）"
+      },
+      "storage_low": {
+        "name": "空き容量が少なくなっています"
+      },
+      "free_space_short": {
+        "name": "確保する空き容量を維持できません"
+      },
+      "folders_missing": {
+        "name": "保存フォルダーが見つかりません"
       }
     },
     "sensor": {
@@ -143,6 +156,12 @@
       },
       "detection_fps": {
         "name": "検出 fps"
+      },
+      "storage_free": {
+        "name": "{folder} 空き容量"
+      },
+      "storage_used": {
+        "name": "{folder} 使用率"
       }
     },
     "event": {
@@ -192,6 +211,37 @@
       },
       "push": {
         "name": "スマートフォンへの通知"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "PTZ 左"
+      },
+      "ptz_right": {
+        "name": "PTZ 右"
+      },
+      "ptz_up": {
+        "name": "PTZ 上"
+      },
+      "ptz_down": {
+        "name": "PTZ 下"
+      },
+      "ptz_zoom_in": {
+        "name": "PTZ ズームイン"
+      },
+      "ptz_zoom_out": {
+        "name": "PTZ ズームアウト"
+      },
+      "ptz_stop": {
+        "name": "PTZ ストップ"
+      },
+      "ptz_home": {
+        "name": "ホームポジションに移動"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "PTZプリセット"
       }
     }
   },

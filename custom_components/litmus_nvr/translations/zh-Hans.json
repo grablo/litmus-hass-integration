@@ -91,6 +91,18 @@
       },
       "loiter": {
         "name": "徘徊"
+      },
+      "recording_stopped": {
+        "name": "录像已停止（存储空间不足）"
+      },
+      "storage_low": {
+        "name": "存储空间即将用尽"
+      },
+      "free_space_short": {
+        "name": "无法保留设定的可用空间"
+      },
+      "folders_missing": {
+        "name": "找不到存储文件夹"
       }
     },
     "sensor": {
@@ -143,6 +155,12 @@
       },
       "detection_fps": {
         "name": "检测 fps"
+      },
+      "storage_free": {
+        "name": "{folder} 可用空间"
+      },
+      "storage_used": {
+        "name": "{folder} 已用"
       }
     },
     "event": {
@@ -192,6 +210,37 @@
       },
       "push": {
         "name": "手机通知"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "云台向左"
+      },
+      "ptz_right": {
+        "name": "云台向右"
+      },
+      "ptz_up": {
+        "name": "云台向上"
+      },
+      "ptz_down": {
+        "name": "云台向下"
+      },
+      "ptz_zoom_in": {
+        "name": "云台放大"
+      },
+      "ptz_zoom_out": {
+        "name": "云台缩小"
+      },
+      "ptz_stop": {
+        "name": "云台停止"
+      },
+      "ptz_home": {
+        "name": "返回起始位置"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "云台预置位"
       }
     }
   },

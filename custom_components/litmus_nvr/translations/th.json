@@ -91,6 +91,18 @@
       },
       "loiter": {
         "name": "ป้วนเปี้ยน"
+      },
+      "recording_stopped": {
+        "name": "หยุดบันทึก (พื้นที่จัดเก็บไม่พอ)"
+      },
+      "storage_low": {
+        "name": "พื้นที่จัดเก็บใกล้เต็ม"
+      },
+      "free_space_short": {
+        "name": "รักษาพื้นที่ว่างที่ต้องเหลือไว้ไม่ได้"
+      },
+      "folders_missing": {
+        "name": "ไม่พบโฟลเดอร์จัดเก็บ"
       }
     },
     "sensor": {
@@ -143,6 +155,12 @@
       },
       "detection_fps": {
         "name": "fps การตรวจจับ"
+      },
+      "storage_free": {
+        "name": "{folder} พื้นที่ว่าง"
+      },
+      "storage_used": {
+        "name": "{folder} ที่ใช้ไป"
       }
     },
     "event": {
@@ -192,6 +210,34 @@
       },
       "push": {
         "name": "การแจ้งเตือนในโทรศัพท์"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "เลื่อนกล้อง PTZ ไปทางซ้าย"
+      },
+      "ptz_right": {
+        "name": "เลื่อนกล้อง PTZ ไปทางขวา"
+      },
+      "ptz_up": {
+        "name": "เลื่อนกล้อง PTZ ขึ้น"
+      },
+      "ptz_down": {
+        "name": "เลื่อนกล้อง PTZ ลง"
+      },
+      "ptz_zoom_in": {
+        "name": "ซูมกล้อง PTZ เข้า"
+      },
+      "ptz_zoom_out": {
+        "name": "ซูมกล้อง PTZ ออก"
+      },
+      "ptz_home": {
+        "name": "ไปที่ตำแหน่งเริ่มต้น"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "พรีเซ็ตของกล้อง PTZ"
       }
     }
   },

@@ -10,8 +10,9 @@ from datetime import timedelta
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTime
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfInformation, UnitOfTime
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity, DataUpdateCoordinator, UpdateFailed
@@ -30,6 +31,7 @@ from .const import (
 )
 from .entity import async_prune_stale, LitmusCameraEntity, LitmusEntity, LitmusZoneEntity, unique_id
 from .hub import LitmusHub
+from .stats import LitmusStatsCoordinator, async_stats_coordinator
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -239,30 +241,9 @@ class LitmusStatusSensor(LitmusEntity, SensorEntity):
 # ── stats (Frigate FrigateStatsSensor family: diagnostic, disabled by default) ──
 
 
-class LitmusStatsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
-    """Reads /stats every 5 s — only while a stats sensor is enabled (a coordinator polls only with listeners)."""
-
-    def __init__(self, hass: HomeAssistant, entry: LitmusConfigEntry, hub: LitmusHub) -> None:
-        super().__init__(
-            hass,
-            _LOGGER,
-            config_entry=entry,
-            name=f"{DOMAIN} stats",
-            update_interval=timedelta(seconds=STATS_INTERVAL_SECONDS),
-        )
-        self.hub = hub
-
-    async def _async_update_data(self) -> dict[str, Any]:
-        try:
-            return await self.hub.client.stats()
-        except LitmusError as err:
-            raise UpdateFailed(str(err)) from err
-
-
 async def _stats_entities(hass: HomeAssistant, entry: LitmusConfigEntry, hub: LitmusHub) -> list[SensorEntity]:
     """No stats sensors for an NVR without /stats (Litmus before this 2.4.0 build answers 404) — nothing changes for it."""
-    coordinator = LitmusStatsCoordinator(hass, entry, hub)
-    await coordinator.async_refresh()
+    coordinator = await async_stats_coordinator(hass, entry, hub)
     if not coordinator.last_update_success or not isinstance(coordinator.data, dict):
         return []
     data = coordinator.data
@@ -287,6 +268,30 @@ async def _stats_entities(hass: HomeAssistant, entry: LitmusConfigEntry, hub: Li
     for cam in hub.cameras:
         for field in ("camera_fps", "detection_fps"):
             entities.append(LitmusCameraStatsSensor(coordinator, cam["id"], field))
+    # Litmus 2.8.2 — each storage folder's free space (on by default) and use (off by default), like UniFi Protect's storage sensors.
+    # An older NVR sends no `service.storage` — no entity, nothing changes for it.
+    storage = _dig(data, ("service", "storage"))
+    if isinstance(storage, dict):
+        paths = set(storage)
+        for path in sorted(paths):
+            entities.append(LitmusStorageSensor(coordinator, path, "storage_free"))
+            entities.append(LitmusStorageSensor(coordinator, path, "storage_used"))
+        # A folder removed in Litmus leaves its sensors behind — drop them (only now, with a successful /stats in hand).
+        reg = er.async_get(hass)
+        keep = {e.unique_id for e in entities if e.unique_id}
+        for ent in er.async_entries_for_config_entry(reg, entry.entry_id):
+            if ent.domain == "sensor" and ent.platform == DOMAIN and ":storage_folder:" in str(ent.unique_id) and ent.unique_id not in keep:
+                reg.async_remove(ent.entity_id)
+
+        # Folder added / removed / changed in Litmus while running — reload so the sensors follow (as hub.py does for cameras).
+        @callback
+        def _folders_changed() -> None:
+            now = _dig(coordinator.data, ("service", "storage"))
+            if coordinator.last_update_success and isinstance(now, dict) and set(now) != paths and not getattr(hub, "_storage_reload", False):
+                hub._storage_reload = True
+                hass.config_entries.async_schedule_reload(entry.entry_id)
+
+        entry.async_on_unload(coordinator.async_add_listener(_folders_changed))
     return entities
 
 
@@ -368,3 +373,47 @@ class LitmusCameraStatsSensor(CoordinatorEntity[LitmusStatsCoordinator], LitmusC
     def native_value(self) -> float | None:
         # While the NVR is stopped the camera list in /stats is empty — no number rather than a false 0.
         return _number(_dig(self.coordinator.data, ("cameras", self.camera_id, self.field)))
+
+
+class LitmusStorageSensor(CoordinatorEntity[LitmusStatsCoordinator], LitmusEntity, SensorEntity):
+    """One storage folder (Litmus 2.8.2 `service.storage`): free space in GB, or how full it is in %."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, coordinator: LitmusStatsCoordinator, path: str, kind: str) -> None:
+        CoordinatorEntity.__init__(self, coordinator)
+        LitmusEntity.__init__(self, coordinator.hub)
+        self.path = path
+        self.kind = kind
+        self._attr_unique_id = unique_id(coordinator.hub, "storage_folder", f"{kind}_{path}")
+        self._attr_translation_key = kind
+        self._attr_translation_placeholders = {"folder": path}
+        if kind == "storage_free":
+            self._attr_native_unit_of_measurement = UnitOfInformation.GIGABYTES
+            self._attr_device_class = SensorDeviceClass.DATA_SIZE
+            self._attr_suggested_display_precision = 1
+        else:
+            self._attr_native_unit_of_measurement = PERCENTAGE
+            self._attr_entity_registry_enabled_default = False
+            self._attr_suggested_display_precision = 0
+
+    @property
+    def available(self) -> bool:
+        return self.hub.available and self.coordinator.last_update_success and isinstance(self._folder(), dict)
+
+    def _folder(self) -> Any:
+        return _dig(self.coordinator.data, ("service", "storage", self.path))
+
+    @property
+    def native_value(self) -> float | None:
+        f = self._folder()
+        if not isinstance(f, dict):
+            return None
+        try:
+            if self.kind == "storage_free":
+                return round(float(f["free"]) / 1024.0, 2)
+            total = float(f["total"])
+            return round(float(f["used"]) / total * 100.0, 1) if total > 0 else None
+        except (KeyError, TypeError, ValueError):
+            return None

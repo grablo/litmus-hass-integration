@@ -55,6 +55,7 @@
       "unknown": "Beklenmeyen hata"
     },
     "abort": {
+      "already_in_progress": "Bu zaten yapılandırılıyor. Tekrar başlamadan önce mevcut yapılandırmayı tamamlayın.",
       "already_configured": "Cihaz zaten yapılandırılmış",
       "reauth_successful": "Yeniden kimlik doğrulama başarılı oldu",
       "unique_id_mismatch": "Bu adres artık başka bir Litmus NVR'a ait.",
@@ -91,6 +92,18 @@
       },
       "loiter": {
         "name": "Oyalanma"
+      },
+      "recording_stopped": {
+        "name": "Kayıt durdu (depolama alanı yetersiz)"
+      },
+      "storage_low": {
+        "name": "Depolama alanı azalıyor"
+      },
+      "free_space_short": {
+        "name": "Korunacak boş alan sağlanamıyor"
+      },
+      "folders_missing": {
+        "name": "Depolama klasörü bulunamadı"
       }
     },
     "sensor": {
@@ -143,6 +156,12 @@
       },
       "detection_fps": {
         "name": "Algılama FPS"
+      },
+      "storage_free": {
+        "name": "{folder} boş alan"
+      },
+      "storage_used": {
+        "name": "{folder} kullanılan"
       }
     },
     "event": {
@@ -192,6 +211,37 @@
       },
       "push": {
         "name": "Telefon bildirimleri"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "PTZ sol"
+      },
+      "ptz_right": {
+        "name": "PTZ sağ"
+      },
+      "ptz_up": {
+        "name": "PTZ yukarı"
+      },
+      "ptz_down": {
+        "name": "PTZ aşağı"
+      },
+      "ptz_zoom_in": {
+        "name": "PTZ yakınlaştırma"
+      },
+      "ptz_zoom_out": {
+        "name": "PTZ uzaklaştırma"
+      },
+      "ptz_stop": {
+        "name": "PTZ durdur"
+      },
+      "ptz_home": {
+        "name": "Başlangıç pozisyonuna git"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "PTZ ön ayarı"
       }
     }
   },

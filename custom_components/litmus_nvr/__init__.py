@@ -19,11 +19,13 @@ from .const import CONF_ADDON_SLUG, CONF_TITLE_HOST, CONF_TOKEN, DOMAIN, MANUFAC
 from .entity import zone_identifier
 from .hub import LitmusHub
 from .panel import async_add_panel, async_remove_panel
-from .views import LitmusNotificationClipView, LitmusNotificationView, LitmusRecordingView, LitmusThumbView
+from .views import LitmusIncidentSnapView, LitmusNotificationClipView, LitmusNotificationView, LitmusRecordingView, LitmusThumbView
 
 PLATFORMS: list[Platform] = [
     Platform.CAMERA,
     Platform.BINARY_SENSOR,
+    Platform.BUTTON,
+    Platform.SELECT,
     Platform.SENSOR,
     Platform.SWITCH,
     Platform.EVENT,
@@ -88,6 +90,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: LitmusConfigEntry) -> bo
         hass.http.register_view(LitmusNotificationClipView(hass))
         hass.http.register_view(LitmusRecordingView(hass))
         hass.http.register_view(LitmusThumbView(hass))
+        hass.http.register_view(LitmusIncidentSnapView(hass))
         domain_data["view_registered"] = True
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

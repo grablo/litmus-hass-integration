@@ -231,6 +231,45 @@ class LitmusClient:
         items = data.get("appearances") if isinstance(data, dict) else None
         return [i for i in items if isinstance(i, dict)] if isinstance(items, list) else []
 
+    async def incidents(self, kind: str | None = None, from_ms: int | None = None, to_ms: int | None = None,
+                        limit: int = 200) -> list[dict[str, Any]] | None:
+        """Litmus 2.8.2 events (fire / fall / loitering), newest first: [{id, kind, camera, camera_name, start, end, score, zone?,
+        snapshot, recording?, offset_ms?, writing?}]. None — the NVR is older than 2.8.2 (no such route), so there is no Events folder."""
+        params = {"limit": str(limit)}
+        if kind:
+            params["kind"] = kind
+        if from_ms is not None and to_ms is not None:
+            params.update({"from": str(from_ms), "to": str(to_ms)})
+        resp = await self._request("GET", "incidents", params=params)
+        async with resp:
+            if resp.status == 404:
+                try:
+                    body = await resp.json(content_type=None)
+                except _BODY_ERRORS:
+                    body = None
+                if isinstance(body, dict) and body.get("code") == "NOT_ENABLED":
+                    raise LitmusNotEnabledError("integration turned off in Litmus")
+                return None
+            if resp.status >= 400:
+                raise LitmusConnectionError(f"HTTP {resp.status}")
+            try:
+                data = await resp.json(content_type=None)
+            except _BODY_ERRORS as err:
+                raise LitmusConnectionError(f"bad response: {err}") from err
+        items = data.get("incidents") if isinstance(data, dict) else None
+        return [i for i in items if isinstance(i, dict) and i.get("id")] if isinstance(items, list) else []
+
+    async def incident_snapshot(self, incident_id: str) -> bytes | None:
+        """An event's representative photo (the one on the Litmus Events tab). None when it has none."""
+        resp = await self._request("GET", f"incidents/{_seg(incident_id)}/snapshot.jpg")
+        async with resp:
+            if resp.status != 200:
+                return None
+            try:
+                return await resp.read()
+            except _BODY_ERRORS:
+                return None
+
     async def card_thumb(self, query: str) -> bytes | None:
         """A card / appearance photo (the crop Litmus shows on the card). None when the NVR has no prepared crop for it."""
         resp = await self._request("GET", f"cards/thumb.jpg?{query}")
@@ -261,6 +300,30 @@ class LitmusClient:
     async def set_record(self, camera_id: str, on: bool) -> None:
         """Turn recording on or off for one camera (runtime only, like set_detect — Frigate's recordings switch)."""
         resp = await self._request("POST", f"cameras/{_seg(camera_id)}/record", json={"on": on})
+        async with resp:
+            if resp.status == 409:
+                raise LitmusNotRunningError("not running")
+            if resp.status >= 400:
+                raise LitmusConnectionError(f"HTTP {resp.status}")
+
+    async def ptz_info(self, camera_id: str) -> dict[str, Any] | None:
+        """Litmus 2.8.2 PTZ of one camera: {status, pan, zoom, home, presets:[{token,name}]}. None — the NVR is older (no route).
+        The NVR asks the camera over ONVIF and may take a while (connection + GetPresets), hence the longer timeout."""
+        resp = await self._request("GET", f"cameras/{_seg(camera_id)}/ptz", timeout=30)
+        async with resp:
+            if resp.status == 404:
+                return None
+            if resp.status >= 400:
+                raise LitmusConnectionError(f"HTTP {resp.status}")
+            try:
+                data = await resp.json(content_type=None)
+            except _BODY_ERRORS as err:
+                raise LitmusConnectionError(f"bad response: {err}") from err
+        return data if isinstance(data, dict) else None
+
+    async def ptz(self, camera_id: str, action: str, **args: Any) -> None:
+        """Litmus 2.8.2 PTZ command — move (one step: the NVR moves 0.5 s then stops), stop, preset, home."""
+        resp = await self._request("POST", f"cameras/{_seg(camera_id)}/ptz", json={"action": action, **args}, timeout=20)
         async with resp:
             if resp.status == 409:
                 raise LitmusNotRunningError("not running")

@@ -55,6 +55,7 @@
       "unknown": "未預期錯誤"
     },
     "abort": {
+      "already_in_progress": "設定已經進行中。請先完成現有設定，然後再重新開始。",
       "already_configured": "裝置已經設定完成",
       "reauth_successful": "重新認證成功",
       "unique_id_mismatch": "此位址現在屬於另一台 Litmus NVR。",
@@ -91,6 +92,18 @@
       },
       "loiter": {
         "name": "徘徊"
+      },
+      "recording_stopped": {
+        "name": "錄影已停止（儲存空間不足）"
+      },
+      "storage_low": {
+        "name": "儲存空間即將用盡"
+      },
+      "free_space_short": {
+        "name": "無法保留設定的可用空間"
+      },
+      "folders_missing": {
+        "name": "找不到儲存資料夾"
       }
     },
     "sensor": {
@@ -143,6 +156,12 @@
       },
       "detection_fps": {
         "name": "偵測 fps"
+      },
+      "storage_free": {
+        "name": "{folder} 可用空間"
+      },
+      "storage_used": {
+        "name": "{folder} 已用"
       }
     },
     "event": {
@@ -192,6 +211,37 @@
       },
       "push": {
         "name": "手機通知"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "PTZ 向左"
+      },
+      "ptz_right": {
+        "name": "PTZ 向右"
+      },
+      "ptz_up": {
+        "name": "PTZ 向上"
+      },
+      "ptz_down": {
+        "name": "PTZ 向下"
+      },
+      "ptz_zoom_in": {
+        "name": "PTZ 放大"
+      },
+      "ptz_zoom_out": {
+        "name": "PTZ 縮小"
+      },
+      "ptz_stop": {
+        "name": "PTZ 停止"
+      },
+      "ptz_home": {
+        "name": "返回原點位置"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "PTZ 預置"
       }
     }
   },

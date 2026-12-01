@@ -112,6 +112,10 @@ class LitmusRecordingView(HomeAssistantView):
     def path_for(entry_id: str, recording_id: str) -> str:
         return f"/api/litmus_nvr/{entry_id}/recordings/{recording_id}/video.mp4"
 
+    async def head(self, request: web.Request, entry_id: str, recording_id: str) -> web.StreamResponse:
+        # some players ask HEAD first (HA registers only the methods a view defines — HEAD was 405); the clip view does the same
+        return await self.get(request, entry_id, recording_id)
+
     async def get(self, request: web.Request, entry_id: str, recording_id: str) -> web.StreamResponse:
         entry = self.hass.config_entries.async_get_entry(entry_id)
         if entry is None or entry.domain != DOMAIN or getattr(entry, "runtime_data", None) is None:
@@ -157,4 +161,65 @@ class LitmusThumbView(HomeAssistantView):
             return web.Response(status=502)
         if not body:
             return web.Response(status=404)
+        # QA D-436 — always square. The Media panel draws thumbnails into square tiles and, for VIDEO rows, crops them (`cover`), so a
+        # person (1:2), a wide vehicle or a face crop lost its edges. A square picture is never cropped, whatever the row or the kind.
+        padded = await self.hass.async_add_executor_job(_pad_square, body)
+        if padded:
+            return web.Response(body=padded, content_type="image/png", headers={"Cache-Control": "private, max-age=86400"})
         return web.Response(body=body, content_type="image/jpeg", headers={"Cache-Control": "private, max-age=86400"})
+
+
+_INCIDENT_ID = re.compile(r"[0-9A-Fa-f_-]{1,64}")
+
+
+class LitmusIncidentSnapView(HomeAssistantView):
+    """GET /api/litmus_nvr/{entry_id}/incident/{incident_id}.jpg — an event's photo in the Media panel's Events folder (Litmus 2.8.2).
+    Square like the card photos (QA D-436)."""
+
+    url = "/api/litmus_nvr/{entry_id}/incident/{incident_id}.jpg"
+    name = "api:litmus_nvr:incident"
+    requires_auth = True
+
+    def __init__(self, hass: HomeAssistant) -> None:
+        self.hass = hass
+
+    async def get(self, request: web.Request, entry_id: str, incident_id: str) -> web.Response:
+        entry = self.hass.config_entries.async_get_entry(entry_id)
+        if entry is None or entry.domain != DOMAIN or getattr(entry, "runtime_data", None) is None:
+            return web.Response(status=404)
+        if not _INCIDENT_ID.fullmatch(incident_id):
+            return web.Response(status=404)
+        try:
+            body = await entry.runtime_data.client.incident_snapshot(incident_id)
+        except LitmusError:
+            return web.Response(status=502)
+        if not body:
+            return web.Response(status=404)
+        padded = await self.hass.async_add_executor_job(_pad_square, body)
+        if padded:
+            return web.Response(body=padded, content_type="image/png", headers={"Cache-Control": "private, max-age=86400"})
+        return web.Response(body=body, content_type="image/jpeg", headers={"Cache-Control": "private, max-age=86400"})
+
+
+def _pad_square(jpeg: bytes) -> bytes | None:
+    """QA D-436 — centre any non-square card photo (tall person, wide vehicle, face) on a transparent square: the panel's own background
+    shows around it and a square tile keeps all of it. Already square → None (send the JPEG as is). Pillow ships with Home Assistant;
+    without it, or on an image it can't read, the caller sends the original."""
+    try:
+        from io import BytesIO
+
+        from PIL import Image
+
+        with Image.open(BytesIO(jpeg)) as im:
+            im = im.convert("RGB")
+            w, h = im.size
+            if w == h or not w or not h:
+                return None
+            side = max(w, h)
+            canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+            canvas.paste(im, ((side - w) // 2, (side - h) // 2))
+            out = BytesIO()
+            canvas.save(out, format="PNG", optimize=True)
+            return out.getvalue()
+    except Exception:  # noqa: BLE001 — never fail the photo over the padding
+        return None

@@ -91,6 +91,18 @@
       },
       "loiter": {
         "name": "Berlama-lama"
+      },
+      "recording_stopped": {
+        "name": "Perekaman berhenti (ruang penyimpanan tidak cukup)"
+      },
+      "storage_low": {
+        "name": "Ruang penyimpanan hampir habis"
+      },
+      "free_space_short": {
+        "name": "Ruang kosong yang disisakan tidak terpenuhi"
+      },
+      "folders_missing": {
+        "name": "Folder penyimpanan tidak ditemukan"
       }
     },
     "sensor": {
@@ -143,6 +155,12 @@
       },
       "detection_fps": {
         "name": "FPS deteksi"
+      },
+      "storage_free": {
+        "name": "{folder} ruang kosong"
+      },
+      "storage_used": {
+        "name": "{folder} terpakai"
       }
     },
     "event": {
@@ -192,6 +210,34 @@
       },
       "push": {
         "name": "Notifikasi ponsel"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "Gerakkan kamera PTZ ke kiri"
+      },
+      "ptz_right": {
+        "name": "Gerakkan kamera PTZ ke kanan"
+      },
+      "ptz_up": {
+        "name": "Gerakkan kamera PTZ ke atas"
+      },
+      "ptz_down": {
+        "name": "Gerakkan kamera PTZ ke bawah"
+      },
+      "ptz_zoom_in": {
+        "name": "Perbesar zoom kamera PTZ"
+      },
+      "ptz_zoom_out": {
+        "name": "Perkecil zoom kamera PTZ"
+      },
+      "ptz_home": {
+        "name": "Kembali ke posisi awal"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "Preset kamera PTZ"
       }
     }
   },

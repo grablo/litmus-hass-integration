@@ -12,11 +12,13 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import LitmusConfigEntry
 from .const import ALL, CLASSES, SIGNAL_PRESENCE, SIGNAL_ZONE_PRESENCE, ZONE_CLASSES
-from .entity import async_prune_stale, LitmusCameraEntity, LitmusZoneEntity, unique_id
+from .entity import async_prune_stale, LitmusCameraEntity, LitmusEntity, LitmusZoneEntity, unique_id
 from .hub import LitmusHub
+from .stats import LitmusStatsCoordinator, async_stats_coordinator
 
 
 def allowed_classes(hub: LitmusHub, cam: dict[str, Any] | None = None) -> list[str] | None:
@@ -61,6 +63,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: LitmusConfigEntry, async
                 continue
             entities.extend(LitmusZonePresenceSensor(hub, cam["id"], str(z["name"]), cls) for cls in objects)
             entities.append(LitmusZoneAllPresenceSensor(hub, cam["id"], str(z["name"]), objects))
+    # Litmus 2.8.2 — recording stopped / storage problems (the NVR's own device status alerts, on even when those alerts are off).
+    # An older NVR sends no `litmus_storage` in /stats — no entity, nothing changes for it.
+    coordinator = await async_stats_coordinator(hass, entry, hub)
+    if coordinator.last_update_success and isinstance((coordinator.data or {}).get("litmus_storage"), dict):
+        entities.extend(LitmusStorageProblemSensor(coordinator, key) for key in STORAGE_PROBLEMS)
     async_add_entities(entities)
     async_prune_stale(hass, entry, "binary_sensor", entities)   # QA D-400 — sensors of detection turned off on a camera
 
@@ -198,3 +205,34 @@ class LitmusOnlineSensor(LitmusCameraEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool:
         return bool(self.cam.get("online"))
+
+
+# Litmus 2.8.2 /stats `litmus_storage` keys → problem sensors (UniFi Protect's disk / recording problems, Frigate has none).
+STORAGE_PROBLEMS = ("recording_stopped", "storage_low", "free_space_short", "folders_missing")
+
+
+class LitmusStorageProblemSensor(CoordinatorEntity[LitmusStatsCoordinator], LitmusEntity, BinarySensorEntity):
+    """On while the NVR reports the storage problem — recording stopped for lack of space, about to stop, free space it can't keep
+    because other files fill the disk, or a storage folder missing. Same judgement as its device status alerts."""
+
+    _attr_device_class = BinarySensorDeviceClass.PROBLEM
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator: LitmusStatsCoordinator, key: str) -> None:
+        CoordinatorEntity.__init__(self, coordinator)
+        LitmusEntity.__init__(self, coordinator.hub)
+        self.key = key
+        self._attr_unique_id = unique_id(coordinator.hub, "storage", key)
+        self._attr_translation_key = key
+
+    @property
+    def available(self) -> bool:
+        return self.hub.available and self.coordinator.last_update_success
+
+    @property
+    def is_on(self) -> bool | None:
+        st = (self.coordinator.data or {}).get("litmus_storage")
+        if not isinstance(st, dict) or self.key not in st:
+            return None
+        v = st[self.key]
+        return bool(v) if not isinstance(v, (int, float)) or isinstance(v, bool) else v > 0

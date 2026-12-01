@@ -55,6 +55,7 @@
       "unknown": "Lỗi không mong đợi"
     },
     "abort": {
+      "already_in_progress": "Quá trình cấu hình đang diễn ra. Vui lòng hoàn tất cấu hình hiện có trước khi bắt đầu lại.",
       "already_configured": "Thiết bị đã được cấu hình",
       "reauth_successful": "Xác thực lại thành công",
       "unique_id_mismatch": "Địa chỉ này giờ thuộc về một Litmus NVR khác.",
@@ -91,6 +92,18 @@
       },
       "loiter": {
         "name": "Lảng vảng"
+      },
+      "recording_stopped": {
+        "name": "Đã dừng ghi (không đủ dung lượng)"
+      },
+      "storage_low": {
+        "name": "Sắp hết dung lượng lưu trữ"
+      },
+      "free_space_short": {
+        "name": "Không giữ được dung lượng trống cần giữ lại"
+      },
+      "folders_missing": {
+        "name": "Không tìm thấy thư mục lưu trữ"
       }
     },
     "sensor": {
@@ -143,6 +156,12 @@
       },
       "detection_fps": {
         "name": "FPS phát hiện"
+      },
+      "storage_free": {
+        "name": "{folder} dung lượng trống"
+      },
+      "storage_used": {
+        "name": "{folder} đã dùng"
       }
     },
     "event": {
@@ -192,6 +211,34 @@
       },
       "push": {
         "name": "Thông báo trên điện thoại"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "Di chuyển camera PTZ sang trái"
+      },
+      "ptz_right": {
+        "name": "Di chuyển camera PTZ sang phải"
+      },
+      "ptz_up": {
+        "name": "Di chuyển camera PTZ lên"
+      },
+      "ptz_down": {
+        "name": "Di chuyển camera PTZ xuống"
+      },
+      "ptz_zoom_in": {
+        "name": "Phóng to camera PTZ"
+      },
+      "ptz_zoom_out": {
+        "name": "Thu nhỏ camera PTZ"
+      },
+      "ptz_home": {
+        "name": "Về vị trí mặc định"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "Cài sẵn PTZ"
       }
     }
   },

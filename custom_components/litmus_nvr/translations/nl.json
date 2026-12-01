@@ -55,6 +55,7 @@
       "unknown": "Onverwachte fout"
     },
     "abort": {
+      "already_in_progress": "Dit wordt momenteel al geconfigureerd. Rond de huidige configuratie eerst af voordat je opnieuw begint.",
       "already_configured": "Apparaat is al geconfigureerd",
       "reauth_successful": "Herauthenticatie geslaagd",
       "unique_id_mismatch": "Dit adres hoort nu bij een andere Litmus NVR.",
@@ -91,6 +92,18 @@
       },
       "loiter": {
         "name": "Rondhangen"
+      },
+      "recording_stopped": {
+        "name": "Opname gestopt (onvoldoende opslagruimte)"
+      },
+      "storage_low": {
+        "name": "Opslagruimte bijna op"
+      },
+      "free_space_short": {
+        "name": "Vrij te houden ruimte niet gehaald"
+      },
+      "folders_missing": {
+        "name": "Opslagmap ontbreekt"
       }
     },
     "sensor": {
@@ -143,6 +156,12 @@
       },
       "detection_fps": {
         "name": "Detectie-fps"
+      },
+      "storage_free": {
+        "name": "{folder} vrije ruimte"
+      },
+      "storage_used": {
+        "name": "{folder} gebruikt"
       }
     },
     "event": {
@@ -192,6 +211,37 @@
       },
       "push": {
         "name": "Meldingen op je telefoon"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "PTZ links"
+      },
+      "ptz_right": {
+        "name": "PTZ rechts"
+      },
+      "ptz_up": {
+        "name": "PTZ omhoog"
+      },
+      "ptz_down": {
+        "name": "PTZ omlaag"
+      },
+      "ptz_zoom_in": {
+        "name": "PTZ inzoomen"
+      },
+      "ptz_zoom_out": {
+        "name": "PTZ uitzoomen"
+      },
+      "ptz_stop": {
+        "name": "PTZ stop"
+      },
+      "ptz_home": {
+        "name": "Naar startpositie gaan"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "PTZ favorieten"
       }
     }
   },

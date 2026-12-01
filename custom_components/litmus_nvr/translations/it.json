@@ -55,6 +55,7 @@
       "unknown": "Errore imprevisto"
     },
     "abort": {
+      "already_in_progress": "La configurazione è già in corso. Completa quella attuale prima di iniziarne un’altra.",
       "already_configured": "Il dispositivo è già configurato",
       "reauth_successful": "La riautenticazione è avvenuta con successo",
       "unique_id_mismatch": "Questo indirizzo ora appartiene a un altro Litmus NVR.",
@@ -91,6 +92,18 @@
       },
       "loiter": {
         "name": "Permanenza prolungata"
+      },
+      "recording_stopped": {
+        "name": "Registrazione interrotta (spazio insufficiente)"
+      },
+      "storage_low": {
+        "name": "Spazio di archiviazione in esaurimento"
+      },
+      "free_space_short": {
+        "name": "Spazio libero da mantenere non rispettato"
+      },
+      "folders_missing": {
+        "name": "Cartella di archiviazione mancante"
       }
     },
     "sensor": {
@@ -143,6 +156,12 @@
       },
       "detection_fps": {
         "name": "FPS rilevamento"
+      },
+      "storage_free": {
+        "name": "{folder} spazio libero"
+      },
+      "storage_used": {
+        "name": "{folder} utilizzato"
       }
     },
     "event": {
@@ -192,6 +211,37 @@
       },
       "push": {
         "name": "Notifiche sul telefono"
+      }
+    },
+    "button": {
+      "ptz_left": {
+        "name": "PTZ sinistra"
+      },
+      "ptz_right": {
+        "name": "PTZ destra"
+      },
+      "ptz_up": {
+        "name": "PTZ su"
+      },
+      "ptz_down": {
+        "name": "PTZ giù"
+      },
+      "ptz_zoom_in": {
+        "name": "Aumenta zoom PTZ"
+      },
+      "ptz_zoom_out": {
+        "name": "Riduci zoom PTZ"
+      },
+      "ptz_stop": {
+        "name": "PTZ arresto"
+      },
+      "ptz_home": {
+        "name": "Vai alla posizione iniziale"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "Preimpostazione PTZ"
       }
     }
   },
