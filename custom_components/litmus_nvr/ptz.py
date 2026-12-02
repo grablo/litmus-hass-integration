@@ -1,4 +1,4 @@
-"""PTZ capability of each camera, asked once per setup and shared by the button and select platforms (Litmus NVR 2.8.2)."""
+"""PTZ capability of each camera, asked once per setup and shared by the button and select platforms (Litmus NVR 2.9.0)."""
 
 from __future__ import annotations
 

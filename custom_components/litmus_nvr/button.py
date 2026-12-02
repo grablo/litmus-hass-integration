@@ -1,6 +1,6 @@
-"""PTZ of ONVIF cameras (Litmus NVR 2.8.2) — Reolink's PTZ buttons and preset select, Frigate's `frigate.ptz`, UniFi `ptz_goto_preset`.
+"""PTZ of ONVIF cameras (Litmus NVR 2.9.0) — Reolink's PTZ buttons and preset select, Frigate's `frigate.ptz`, UniFi `ptz_goto_preset`.
 
-Made only for a camera whose NVR answers the PTZ route (2.8.2+) and says the camera can pan/tilt or zoom — an older NVR answers 404,
+Made only for a camera whose NVR answers the PTZ route (2.9.0+) and says the camera can pan/tilt or zoom — an older NVR answers 404,
 so nothing changes for it.
 """
 

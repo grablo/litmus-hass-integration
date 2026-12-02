@@ -268,7 +268,7 @@ async def _stats_entities(hass: HomeAssistant, entry: LitmusConfigEntry, hub: Li
     for cam in hub.cameras:
         for field in ("camera_fps", "detection_fps"):
             entities.append(LitmusCameraStatsSensor(coordinator, cam["id"], field))
-    # Litmus 2.8.2 — each storage folder's free space (on by default) and use (off by default), like UniFi Protect's storage sensors.
+    # Litmus 2.9.0 — each storage folder's free space (on by default) and use (off by default), like UniFi Protect's storage sensors.
     # An older NVR sends no `service.storage` — no entity, nothing changes for it.
     storage = _dig(data, ("service", "storage"))
     if isinstance(storage, dict):
@@ -376,7 +376,7 @@ class LitmusCameraStatsSensor(CoordinatorEntity[LitmusStatsCoordinator], LitmusC
 
 
 class LitmusStorageSensor(CoordinatorEntity[LitmusStatsCoordinator], LitmusEntity, SensorEntity):
-    """One storage folder (Litmus 2.8.2 `service.storage`): free space in GB, or how full it is in %."""
+    """One storage folder (Litmus 2.9.0 `service.storage`): free space in GB, or how full it is in %."""
 
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_state_class = SensorStateClass.MEASUREMENT

@@ -1,4 +1,4 @@
-"""One /stats poller per NVR, shared by the stats sensors and the storage problem sensors (Litmus 2.8.2)."""
+"""One /stats poller per NVR, shared by the stats sensors and the storage problem sensors (Litmus 2.9.0)."""
 
 from __future__ import annotations
 

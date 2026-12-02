@@ -173,7 +173,7 @@ _INCIDENT_ID = re.compile(r"[0-9A-Fa-f_-]{1,64}")
 
 
 class LitmusIncidentSnapView(HomeAssistantView):
-    """GET /api/litmus_nvr/{entry_id}/incident/{incident_id}.jpg — an event's photo in the Media panel's Events folder (Litmus 2.8.2).
+    """GET /api/litmus_nvr/{entry_id}/incident/{incident_id}.jpg — an event's photo in the Media panel's Events folder (Litmus 2.9.0).
     Square like the card photos (QA D-436)."""
 
     url = "/api/litmus_nvr/{entry_id}/incident/{incident_id}.jpg"

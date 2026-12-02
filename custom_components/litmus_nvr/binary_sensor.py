@@ -63,7 +63,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: LitmusConfigEntry, async
                 continue
             entities.extend(LitmusZonePresenceSensor(hub, cam["id"], str(z["name"]), cls) for cls in objects)
             entities.append(LitmusZoneAllPresenceSensor(hub, cam["id"], str(z["name"]), objects))
-    # Litmus 2.8.2 — recording stopped / storage problems (the NVR's own device status alerts, on even when those alerts are off).
+    # Litmus 2.9.0 — recording stopped / storage problems (the NVR's own device status alerts, on even when those alerts are off).
     # An older NVR sends no `litmus_storage` in /stats — no entity, nothing changes for it.
     coordinator = await async_stats_coordinator(hass, entry, hub)
     if coordinator.last_update_success and isinstance((coordinator.data or {}).get("litmus_storage"), dict):
@@ -207,7 +207,7 @@ class LitmusOnlineSensor(LitmusCameraEntity, BinarySensorEntity):
         return bool(self.cam.get("online"))
 
 
-# Litmus 2.8.2 /stats `litmus_storage` keys → problem sensors (UniFi Protect's disk / recording problems, Frigate has none).
+# Litmus 2.9.0 /stats `litmus_storage` keys → problem sensors (UniFi Protect's disk / recording problems, Frigate has none).
 STORAGE_PROBLEMS = ("recording_stopped", "storage_low", "free_space_short", "folders_missing")
 
 

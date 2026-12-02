@@ -39,7 +39,7 @@ KIND_TITLES = {
     "en": {"person": "People", "face": "Faces", "vehicle": "Vehicles", "animal": "Animals"},
 }
 DAY_LIMIT = 500    # recordings per day (the NVR caps one answer at 500)
-# Litmus 2.8.2 events (fire / fall / loitering) — the Media panel's 「Events」 folder, next to the kinds (Frigate's 「Clips」).
+# Litmus 2.9.0 events (fire / fall / loitering) — the Media panel's 「Events」 folder, next to the kinds (Frigate's 「Clips」).
 EVENT_KINDS = ("fire", "fall", "loiter")
 EVENT_TITLES = {
     "ko": {"events": "이벤트", "fire": "화재", "fall": "쓰러짐", "loiter": "배회", "recording": "녹화 중"},
@@ -156,7 +156,7 @@ class LitmusMediaSource(MediaSource):
                     shown.append(kind)
             except LitmusError:
                 shown.append(kind)   # cannot tell — show it rather than hide what may be there
-        # 「Events」 only on a 2.8.2+ NVR that has kept one (an empty folder is noise — the same rule as the kinds above)
+        # 「Events」 only on a 2.9.0+ NVR that has kept one (an empty folder is noise — the same rule as the kinds above)
         events = False
         try:
             now = _ms(dt_util.now())
@@ -223,7 +223,7 @@ class LitmusMediaSource(MediaSource):
                 break
         return out[:cap]
 
-    # ── events (Litmus 2.8.2) ──
+    # ── events (Litmus 2.9.0) ──
     async def _events_node(self, entry_id: str) -> BrowseMediaSource:
         """Fire · Fall · Loitering — the kinds this place has kept an event of in the last DAYS days."""
         hub = self._hub(entry_id)

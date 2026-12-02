@@ -233,8 +233,8 @@ class LitmusClient:
 
     async def incidents(self, kind: str | None = None, from_ms: int | None = None, to_ms: int | None = None,
                         limit: int = 200) -> list[dict[str, Any]] | None:
-        """Litmus 2.8.2 events (fire / fall / loitering), newest first: [{id, kind, camera, camera_name, start, end, score, zone?,
-        snapshot, recording?, offset_ms?, writing?}]. None — the NVR is older than 2.8.2 (no such route), so there is no Events folder."""
+        """Litmus 2.9.0 events (fire / fall / loitering), newest first: [{id, kind, camera, camera_name, start, end, score, zone?,
+        snapshot, recording?, offset_ms?, writing?}]. None — the NVR is older than 2.9.0 (no such route), so there is no Events folder."""
         params = {"limit": str(limit)}
         if kind:
             params["kind"] = kind
@@ -307,7 +307,7 @@ class LitmusClient:
                 raise LitmusConnectionError(f"HTTP {resp.status}")
 
     async def ptz_info(self, camera_id: str) -> dict[str, Any] | None:
-        """Litmus 2.8.2 PTZ of one camera: {status, pan, zoom, home, presets:[{token,name}]}. None — the NVR is older (no route).
+        """Litmus 2.9.0 PTZ of one camera: {status, pan, zoom, home, presets:[{token,name}]}. None — the NVR is older (no route).
         The NVR asks the camera over ONVIF and may take a while (connection + GetPresets), hence the longer timeout."""
         resp = await self._request("GET", f"cameras/{_seg(camera_id)}/ptz", timeout=30)
         async with resp:
@@ -322,7 +322,7 @@ class LitmusClient:
         return data if isinstance(data, dict) else None
 
     async def ptz(self, camera_id: str, action: str, **args: Any) -> None:
-        """Litmus 2.8.2 PTZ command — move (one step: the NVR moves 0.5 s then stops), stop, preset, home."""
+        """Litmus 2.9.0 PTZ command — move (one step: the NVR moves 0.5 s then stops), stop, preset, home."""
         resp = await self._request("POST", f"cameras/{_seg(camera_id)}/ptz", json={"action": action, **args}, timeout=20)
         async with resp:
             if resp.status == 409:

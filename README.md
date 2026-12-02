@@ -22,7 +22,7 @@ For each camera:
 
 For the Litmus device:
 
-- **Media panel**: browse Litmus cards (people, faces, vehicles, animals), events (fire, fall, loitering — Litmus NVR 2.8.2 or later) and each camera's recordings by day, and play them in Home Assistant
+- **Media panel**: browse Litmus cards (people, faces, vehicles, animals), events (fire, fall, loitering — Litmus NVR 2.9.0 or later) and each camera's recordings by day, and play them in Home Assistant
 - **Sidebar** link that opens the Litmus web interface
 - **Phone notifications** switch for Litmus's own push notifications
 - **Update** entity for the Litmus software
