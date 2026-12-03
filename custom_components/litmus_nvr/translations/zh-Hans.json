@@ -56,6 +56,7 @@
     },
     "abort": {
       "already_configured": "设备已配置",
+      "already_in_progress": "已在配置中。请先完成现有配置，再重新开始。",
       "reauth_successful": "重新认证成功",
       "unique_id_mismatch": "此地址现在属于另一台 Litmus NVR。",
       "wrong_device": "此地址属于另一台 Litmus NVR。",

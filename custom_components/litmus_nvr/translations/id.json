@@ -56,6 +56,7 @@
     },
     "abort": {
       "already_configured": "Perangkat sudah dikonfigurasi",
+      "already_in_progress": "Konfigurasi ini sedang berlangsung. Selesaikan konfigurasi yang ada sebelum memulai lagi.",
       "reauth_successful": "Autentikasi ulang berhasil",
       "unique_id_mismatch": "Alamat ini sekarang milik Litmus NVR lain.",
       "wrong_device": "Alamat ini milik Litmus NVR lain.",
@@ -230,6 +231,9 @@
       },
       "ptz_zoom_out": {
         "name": "Perkecil zoom kamera PTZ"
+      },
+      "ptz_stop": {
+        "name": "Hentikan kamera PTZ"
       },
       "ptz_home": {
         "name": "Kembali ke posisi awal"

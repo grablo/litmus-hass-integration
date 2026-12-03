@@ -232,6 +232,9 @@
       "ptz_zoom_out": {
         "name": "Thu nhỏ camera PTZ"
       },
+      "ptz_stop": {
+        "name": "Dừng camera PTZ"
+      },
       "ptz_home": {
         "name": "Về vị trí mặc định"
       }

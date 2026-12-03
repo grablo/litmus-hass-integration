@@ -56,6 +56,7 @@
     },
     "abort": {
       "already_configured": "Urządzenie jest już skonfigurowane",
+      "already_in_progress": "Konfiguracja jest już w toku. Dokończ istniejącą konfigurację, zanim zaczniesz od nowa.",
       "reauth_successful": "Ponowne uwierzytelnienie się powiodło",
       "unique_id_mismatch": "Ten adres należy teraz do innego Litmus NVR.",
       "wrong_device": "Ten adres należy do innego Litmus NVR.",
