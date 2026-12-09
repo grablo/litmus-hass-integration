@@ -14,7 +14,7 @@ For each camera:
 
 - **Camera** with live view over WebRTC (Home Assistant's native WebRTC player) and snapshots. On Home Assistant 2026.11 or later, cameras that support two-way audio get a talk button (turn on the **Two-way audio** preview in **Settings › System › Labs**)
 - **Binary sensors**: person, vehicle, animal and sound detected (cleared 30 seconds after the last detection), plus "any object"
-- **Sensors**: number of people/vehicles/animals, last recognized face, last license plate
+- **Sensors**: number of people/vehicles/animals, last recognized face, last license plate, and the current state of each state detection (Litmus NVR 2.10.1 or later)
 - **Detection zones**: each zone you draw in Litmus becomes a device with its own person/vehicle/animal sensors and counts
 - **Event entity** that fires for each Litmus alert, with the alert title, message, a signed snapshot URL and a clip URL
 - **Image entity** with the latest alert snapshot

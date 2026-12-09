@@ -186,7 +186,8 @@
               "sound": "Звук",
               "event_fire": "Возгорание",
               "event_fall": "Падение",
-              "event_loiter": "Длительное пребывание"
+              "event_loiter": "Длительное пребывание",
+              "state_specific": "Состояние"
             }
           }
         }

@@ -186,7 +186,8 @@
               "sound": "音",
               "event_fire": "火災",
               "event_fall": "転倒",
-              "event_loiter": "滞留"
+              "event_loiter": "滞留",
+              "state_specific": "状態"
             }
           }
         }

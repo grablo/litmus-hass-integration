@@ -186,7 +186,8 @@
               "sound": "Geräusch",
               "event_fire": "Feuer",
               "event_fall": "Sturz",
-              "event_loiter": "Verweilen"
+              "event_loiter": "Verweilen",
+              "state_specific": "Zustand"
             }
           }
         }

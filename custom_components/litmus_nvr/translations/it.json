@@ -186,7 +186,8 @@
               "sound": "Suono",
               "event_fire": "Incendio",
               "event_fall": "Caduta",
-              "event_loiter": "Permanenza prolungata"
+              "event_loiter": "Permanenza prolungata",
+              "state_specific": "Stato"
             }
           }
         }

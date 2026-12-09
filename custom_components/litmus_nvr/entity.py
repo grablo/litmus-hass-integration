@@ -21,7 +21,7 @@ def unique_id(hub: LitmusHub, type_name: str, name: str) -> str:
 
 
 # unique_id types that exist only while a camera detects that class (person / vehicle / animal / sound, face / plate).
-PRUNABLE_TYPES = frozenset({"presence", "zone_presence", "count", "zone_count", "recognized_face", "recognized_plate"})
+PRUNABLE_TYPES = frozenset({"presence", "zone_presence", "count", "zone_count", "recognized_face", "recognized_plate", "state"})
 
 
 @callback

@@ -186,7 +186,8 @@
               "sound": "Son",
               "event_fire": "Incendie",
               "event_fall": "Chute",
-              "event_loiter": "Présence prolongée"
+              "event_loiter": "Présence prolongée",
+              "state_specific": "État"
             }
           }
         }

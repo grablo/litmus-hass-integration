@@ -186,7 +186,8 @@
               "sound": "เสียง",
               "event_fire": "ไฟไหม้",
               "event_fall": "ล้ม",
-              "event_loiter": "ป้วนเปี้ยน"
+              "event_loiter": "ป้วนเปี้ยน",
+              "state_specific": "สถานะ"
             }
           }
         }

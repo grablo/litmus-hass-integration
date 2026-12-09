@@ -186,7 +186,8 @@
               "sound": "Âm thanh",
               "event_fire": "Cháy",
               "event_fall": "Té ngã",
-              "event_loiter": "Lảng vảng"
+              "event_loiter": "Lảng vảng",
+              "state_specific": "Trạng thái"
             }
           }
         }

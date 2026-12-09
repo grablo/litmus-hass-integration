@@ -186,7 +186,8 @@
               "sound": "소리",
               "event_fire": "화재",
               "event_fall": "쓰러짐",
-              "event_loiter": "배회"
+              "event_loiter": "배회",
+              "state_specific": "상태"
             }
           }
         }

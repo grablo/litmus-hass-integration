@@ -186,7 +186,8 @@
               "sound": "Sound",
               "event_fire": "Fire",
               "event_fall": "Fall",
-              "event_loiter": "Loitering"
+              "event_loiter": "Loitering",
+              "state_specific": "State"
             }
           }
         }

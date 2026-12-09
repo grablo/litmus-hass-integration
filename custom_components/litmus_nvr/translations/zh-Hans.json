@@ -186,7 +186,8 @@
               "sound": "声音",
               "event_fire": "火灾",
               "event_fall": "跌倒",
-              "event_loiter": "徘徊"
+              "event_loiter": "徘徊",
+              "state_specific": "状态"
             }
           }
         }

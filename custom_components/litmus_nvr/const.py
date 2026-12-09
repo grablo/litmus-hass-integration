@@ -45,6 +45,8 @@ EVENT_TYPES = [
     "event_fire",
     "event_fall",
     "event_loiter",
+    # Litmus 2.10.0 state detection ("when a specific state is detected").
+    "state_specific",
 ]
 
 # Dispatcher signals (formatted with the config entry id).
@@ -52,4 +54,5 @@ SIGNAL_STATE = DOMAIN + "_state_{}"
 SIGNAL_PRESENCE = DOMAIN + "_presence_{}"
 SIGNAL_ZONE_PRESENCE = DOMAIN + "_zone_presence_{}"
 SIGNAL_IDENTITY = DOMAIN + "_identity_{}"
+SIGNAL_STATE_VALUE = DOMAIN + "_state_value_{}"
 SIGNAL_EVENT = DOMAIN + "_event_{}"

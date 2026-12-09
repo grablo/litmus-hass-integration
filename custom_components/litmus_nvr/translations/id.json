@@ -186,7 +186,8 @@
               "sound": "Suara",
               "event_fire": "Kebakaran",
               "event_fall": "Jatuh",
-              "event_loiter": "Berlama-lama"
+              "event_loiter": "Berlama-lama",
+              "state_specific": "Status"
             }
           }
         }

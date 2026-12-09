@@ -186,7 +186,8 @@
               "sound": "Sonido",
               "event_fire": "Fuego",
               "event_fall": "Caída",
-              "event_loiter": "Merodeo"
+              "event_loiter": "Merodeo",
+              "state_specific": "Estado"
             }
           }
         }

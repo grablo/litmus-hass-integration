@@ -186,7 +186,8 @@
               "sound": "Geluid",
               "event_fire": "Brand",
               "event_fall": "Val",
-              "event_loiter": "Rondhangen"
+              "event_loiter": "Rondhangen",
+              "state_specific": "Status"
             }
           }
         }

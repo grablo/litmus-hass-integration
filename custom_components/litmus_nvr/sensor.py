@@ -25,6 +25,7 @@ from .const import (
     DOMAIN,
     SIGNAL_IDENTITY,
     SIGNAL_PRESENCE,
+    SIGNAL_STATE_VALUE,
     SIGNAL_ZONE_PRESENCE,
     STATS_INTERVAL_SECONDS,
     ZONE_CLASSES,
@@ -63,6 +64,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: LitmusConfigEntry, async
                 continue
             entities.extend(LitmusZoneCountSensor(hub, cam["id"], str(z["name"]), cls) for cls in counted)
             entities.append(LitmusZoneAllCountSensor(hub, cam["id"], str(z["name"]), counted))
+    entities.extend(
+        LitmusStateSensor(hub, cam["id"], str(s["id"]), str(s.get("name") or s["id"]))
+        for cam in hub.cameras
+        for s in cam.get("states") or []
+        if isinstance(s, dict) and s.get("id")
+    )
     entities.append(LitmusStatusSensor(hub))
     entities.extend(await _stats_entities(hass, entry, hub))
     async_add_entities(entities)
@@ -94,6 +101,51 @@ class LitmusIdentitySensor(LitmusCameraEntity, SensorEntity):
     @callback
     def _identity(self, camera_id: str, kind: str) -> None:
         if camera_id == self.camera_id and kind == self.kind:
+            self.async_write_ha_state()
+
+
+class LitmusStateSensor(LitmusCameraEntity, SensorEntity):
+    """What a state detection sees now, in the user's own words (Frigate's classification sensor).
+
+    An enum, so automations pick the state from a list. The NVR keeps the last state through a restart and sends None only
+    while it does not know yet.
+    """
+
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_icon = "mdi:tag-text"
+
+    def __init__(self, hub: LitmusHub, camera_id: str, def_id: str, name: str) -> None:
+        super().__init__(hub, camera_id)
+        self.def_id = def_id
+        self._attr_unique_id = unique_id(hub, "state", def_id)
+        self._attr_name = name
+
+    @property
+    def _def(self) -> dict[str, Any]:
+        return self.hub.state_def(self.camera_id, self.def_id) or {}
+
+    @property
+    def available(self) -> bool:
+        return super().available and bool(self._def)
+
+    @property
+    def options(self) -> list[str]:
+        return [str(o) for o in self._def.get("options") or []]
+
+    @property
+    def native_value(self) -> str | None:
+        value = self._def.get("value")
+        return value if value in self.options else None
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            async_dispatcher_connect(self.hass, SIGNAL_STATE_VALUE.format(self.hub.entry.entry_id), self._value)
+        )
+
+    @callback
+    def _value(self, camera_id: str, def_id: str) -> None:
+        if camera_id == self.camera_id and def_id == self.def_id:
             self.async_write_ha_state()
 
 

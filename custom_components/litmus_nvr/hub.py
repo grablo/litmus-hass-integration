@@ -18,7 +18,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 
 from .api import LitmusAuthError, LitmusClient, LitmusConnectionError, LitmusError
-from .const import DOMAIN, SIGNAL_EVENT, SIGNAL_IDENTITY, SIGNAL_PRESENCE, SIGNAL_STATE, SIGNAL_ZONE_PRESENCE
+from .const import DOMAIN, SIGNAL_EVENT, SIGNAL_IDENTITY, SIGNAL_PRESENCE, SIGNAL_STATE, SIGNAL_STATE_VALUE, SIGNAL_ZONE_PRESENCE
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -96,6 +96,21 @@ class LitmusHub:
             for cam in self.state.get("cameras", [])
             for z in cam.get("zones") or []
             if isinstance(z, dict) and z.get("name")
+        }
+
+    def state_def(self, camera_id: str, def_id: str) -> dict[str, Any] | None:
+        """One state detection of a camera (Litmus 2.10.1 `states`; absent on older NVRs)."""
+        for s in (self.camera(camera_id) or {}).get("states") or []:
+            if isinstance(s, dict) and s.get("id") == def_id:
+                return s
+        return None
+
+    def _state_def_signature(self) -> set[tuple[str, str, str]]:
+        return {
+            (str(cam.get("id")), str(s.get("id")), str(s.get("name")))
+            for cam in self.state.get("cameras", [])
+            for s in cam.get("states") or []
+            if isinstance(s, dict) and s.get("id")
         }
 
     # ── lifecycle ──
@@ -200,6 +215,7 @@ class LitmusHub:
             old_classes = set(self.classes)
             old_cam_classes = self._camera_class_signature()
             old_zones = self._zone_signature()
+            old_state_defs = self._state_def_signature()
             self.state = data.get("data", {})
             self.available = True
             self._follow_renames()
@@ -213,6 +229,9 @@ class LitmusHub:
                 self.hass.config_entries.async_schedule_reload(eid)
             elif self._zone_signature() != old_zones and self.cameras_authoritative:
                 # Detection zone added, removed or renamed in Litmus — reload so the zone devices follow (Frigate: zones come from config).
+                self.hass.config_entries.async_schedule_reload(eid)
+            elif self._state_def_signature() != old_state_defs and self.cameras_authoritative:
+                # State detection added, removed, renamed or moved to another camera in Litmus — reload so its sensor follows.
                 self.hass.config_entries.async_schedule_reload(eid)
             return
         if kind == "presence":
@@ -242,6 +261,14 @@ class LitmusHub:
                 k = str(data.get("kind"))
                 cam.setdefault("identity", {})[k] = {"value": data.get("value"), "ts": data.get("ts")}
                 async_dispatcher_send(self.hass, SIGNAL_IDENTITY.format(eid), cam.get("id"), k)
+            return
+        if kind == "state_value":
+            camera_id, def_id = str(data.get("camera")), str(data.get("id"))
+            s = self.state_def(camera_id, def_id)
+            # A name this list does not have yet comes with the next full state.
+            if s is not None and data.get("value") in (s.get("options") or []):
+                s["value"] = data["value"]
+                async_dispatcher_send(self.hass, SIGNAL_STATE_VALUE.format(eid), camera_id, def_id)
             return
         if kind == "event":
             event = data.get("event") or {}
