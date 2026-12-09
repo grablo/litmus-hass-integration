@@ -243,6 +243,9 @@
     "select": {
       "ptz_preset": {
         "name": "PTZ 預置"
+      },
+      "mode": {
+        "name": "模式"
       }
     }
   },

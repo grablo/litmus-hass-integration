@@ -243,6 +243,9 @@
     "select": {
       "ptz_preset": {
         "name": "Preimpostazione PTZ"
+      },
+      "mode": {
+        "name": "Modalità"
       }
     }
   },

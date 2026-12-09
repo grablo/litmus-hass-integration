@@ -288,6 +288,15 @@ class LitmusClient:
             if resp.status >= 400:
                 raise LitmusConnectionError(f"HTTP {resp.status}")
 
+    async def set_mode(self, mode_id: str) -> None:
+        """Switch the place mode now (Litmus NVR 2.11.0+). No switch delay — that is for leaving from the app."""
+        resp = await self._request("POST", "mode", json={"mode": mode_id})
+        async with resp:
+            if resp.status == 404:
+                raise LitmusError("unknown mode")
+            if resp.status >= 400:
+                raise LitmusConnectionError(f"HTTP {resp.status}")
+
     async def set_detect(self, camera_id: str, on: bool) -> None:
         """Turn detection on or off for one camera (runtime only — the NVR's place settings win after it restarts)."""
         resp = await self._request("POST", f"cameras/{_seg(camera_id)}/detect", json={"on": on})

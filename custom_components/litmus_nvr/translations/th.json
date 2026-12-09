@@ -243,6 +243,9 @@
     "select": {
       "ptz_preset": {
         "name": "พรีเซ็ตของกล้อง PTZ"
+      },
+      "mode": {
+        "name": "โหมด"
       }
     }
   },

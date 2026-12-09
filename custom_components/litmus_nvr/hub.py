@@ -43,6 +43,11 @@ class LitmusHub:
         return self.state.get("device", {})
 
     @property
+    def has_modes(self) -> bool:
+        """The place has modes (Litmus NVR 2.11.0+ sends `mode`/`modes` only then)."""
+        return isinstance(self.device.get("modes"), list) and len(self.device["modes"]) > 1
+
+    @property
     def device_id(self) -> str:
         return str(self.device.get("id") or self.entry.unique_id or self.entry.entry_id)
 
@@ -216,6 +221,7 @@ class LitmusHub:
             old_cam_classes = self._camera_class_signature()
             old_zones = self._zone_signature()
             old_state_defs = self._state_def_signature()
+            old_has_modes = self.has_modes
             self.state = data.get("data", {})
             self.available = True
             self._follow_renames()
@@ -232,6 +238,10 @@ class LitmusHub:
                 self.hass.config_entries.async_schedule_reload(eid)
             elif self._state_def_signature() != old_state_defs and self.cameras_authoritative:
                 # State detection added, removed, renamed or moved to another camera in Litmus — reload so its sensor follows.
+                self.hass.config_entries.async_schedule_reload(eid)
+            elif self.has_modes != old_has_modes:
+                # First mode made or the last one removed in Litmus (2.11.0) — reload so the mode select is made or removed.
+                # Renames and new modes only change the options, which the select reads from the state.
                 self.hass.config_entries.async_schedule_reload(eid)
             return
         if kind == "presence":

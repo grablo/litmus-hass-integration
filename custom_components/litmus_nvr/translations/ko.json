@@ -243,6 +243,9 @@
     "select": {
       "ptz_preset": {
         "name": "PTZ 프리셋"
+      },
+      "mode": {
+        "name": "모드"
       }
     }
   },

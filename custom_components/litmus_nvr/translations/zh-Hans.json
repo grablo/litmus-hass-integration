@@ -243,6 +243,9 @@
     "select": {
       "ptz_preset": {
         "name": "云台预置位"
+      },
+      "mode": {
+        "name": "模式"
       }
     }
   },

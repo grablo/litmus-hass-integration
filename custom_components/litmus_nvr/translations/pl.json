@@ -243,6 +243,9 @@
     "select": {
       "ptz_preset": {
         "name": "Wstępnie ustawiony punkt"
+      },
+      "mode": {
+        "name": "Tryb"
       }
     }
   },

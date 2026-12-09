@@ -132,6 +132,12 @@ class LitmusRecordSwitch(LitmusCameraEntity, SwitchEntity):
         return super().available and self.hub.device.get("live", True) is not False
 
     @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        # Litmus NVR 2.11.0: the place mode turned recording off for this camera. The switch stays this integration's own value
+        # (turning it on would otherwise look pending for as long as the mode lasts) — this says why the camera is not recording.
+        return {"mode_record_off": bool(self.cam.get("mode_record_off", False))}
+
+    @property
     def is_on(self) -> bool:
         actual = bool(self.cam.get("record", True))
         if self._pending is not None and self._pending != actual:
