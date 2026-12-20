@@ -12,8 +12,8 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import LitmusConfigEntry
-from .const import EVENT_TYPES, SIGNAL_EVENT
-from .entity import LitmusCameraEntity, unique_id
+from .const import EVENT_TYPES, SIGNAL_EVENT, SIGNAL_LINE_CROSS
+from .entity import async_prune_stale, LitmusCameraEntity, unique_id
 from .hub import LitmusHub
 
 # How long a notification link opens without a Home Assistant login (the NVR's own alert links last as long).
@@ -22,7 +22,16 @@ SIGNED_PATH_EXPIRY = timedelta(days=7)
 
 async def async_setup_entry(hass: HomeAssistant, entry: LitmusConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     hub = entry.runtime_data
-    async_add_entities(LitmusAlertEvent(hub, cam["id"]) for cam in hub.cameras)
+    entities: list[EventEntity] = [LitmusAlertEvent(hub, cam["id"]) for cam in hub.cameras]
+    # Litmus 2.13.0 — one event per line whose event is on (HA Hikvision "Line Crossing"; event_type = direction).
+    entities.extend(
+        LitmusLineEvent(hub, cam["id"], str(ln["id"]), str(ln.get("name") or ln["id"]))
+        for cam in hub.cameras
+        for ln in cam.get("lines") or []
+        if isinstance(ln, dict) and ln.get("id") and ln.get("event")
+    )
+    async_add_entities(entities)
+    async_prune_stale(hass, entry, "event", entities)   # a line deleted or its event turned off
 
 
 class LitmusAlertEvent(LitmusCameraEntity, EventEntity):
@@ -82,3 +91,37 @@ class LitmusAlertEvent(LitmusCameraEntity, EventEntity):
             return None
         path = f"/api/litmus_nvr/notifications/{self.hub.entry.entry_id}/{nvr_path.split('?', 1)[0]}"
         return async_sign_path(self.hass, path, SIGNED_PATH_EXPIRY, use_content_user=True)
+
+
+class LitmusLineEvent(LitmusCameraEntity, EventEntity):
+    """Fires when something the line watches crosses it in a direction the line counts (Litmus 2.13.0).
+
+    event_type is the direction ("in" = towards the line's inside, "out" = away from it); the attribute `class` says what crossed.
+    """
+
+    _attr_event_types = ["in", "out"]
+    _attr_translation_key = "line_crossing"
+    _attr_icon = "mdi:vector-line"
+
+    def __init__(self, hub: LitmusHub, camera_id: str, line_id: str, name: str) -> None:
+        super().__init__(hub, camera_id)
+        self.line_id = line_id
+        self._attr_unique_id = unique_id(hub, "line", f"{camera_id}_{line_id}")
+        self._attr_translation_placeholders = {"line": name}
+
+    @property
+    def available(self) -> bool:
+        return super().available and self.hub.line(self.camera_id, self.line_id) is not None
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            async_dispatcher_connect(self.hass, SIGNAL_LINE_CROSS.format(self.hub.entry.entry_id), self._cross)
+        )
+
+    @callback
+    def _cross(self, camera_id: str, line_id: str, direction: str, cls: str) -> None:
+        if camera_id != self.camera_id or line_id != self.line_id or direction not in ("in", "out"):
+            return
+        self._trigger_event(direction, {"class": cls, "line_id": line_id})
+        self.async_write_ha_state()

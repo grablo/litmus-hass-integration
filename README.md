@@ -17,6 +17,7 @@ For each camera:
 - **Sensors**: number of people/vehicles/animals, last recognized face, last license plate, and the current state of each state detection (Litmus NVR 2.10.1 or later)
 - **Detection zones**: each zone you draw in Litmus becomes a device with its own person/vehicle/animal sensors and counts
 - **Event entity** that fires for each Litmus alert, with the alert title, message, a signed snapshot URL and a clip URL
+- **Line crossing** (Litmus NVR 2.13.0 or later): an event entity for each line with its event on (event type `in` or `out`, attribute `class`), and today's in/out count per target for each counting line (back to 0 at midnight)
 - **Image entity** with the latest alert snapshot
 - **Switches**: turn detection or recording off and on (back on when Litmus restarts)
 

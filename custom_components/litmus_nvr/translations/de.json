@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder} belegt"
+      },
+      "line_person_in": {
+        "name": "{line} Person IN"
+      },
+      "line_person_out": {
+        "name": "{line} Person OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} Fahrzeug IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} Fahrzeug OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} Tier IN"
+      },
+      "line_animal_out": {
+        "name": "{line} Tier OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "Sturz",
               "event_loiter": "Verweilen",
               "state_specific": "Zustand"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} Linienüberquerung",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

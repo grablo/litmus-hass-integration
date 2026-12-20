@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder} used"
+      },
+      "line_person_in": {
+        "name": "{line} Person IN"
+      },
+      "line_person_out": {
+        "name": "{line} Person OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} Vehicle IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} Vehicle OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} Animal IN"
+      },
+      "line_animal_out": {
+        "name": "{line} Animal OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "Fall",
               "event_loiter": "Loitering",
               "state_specific": "State"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} Line crossing",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

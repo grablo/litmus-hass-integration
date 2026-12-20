@@ -6,7 +6,7 @@ Also Frigate's zone counts, the "all" count, and its stats sensors (diagnostic, 
 from __future__ import annotations
 
 import logging
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
@@ -24,6 +24,7 @@ from .const import (
     ALL,
     DOMAIN,
     SIGNAL_IDENTITY,
+    SIGNAL_LINE_COUNT,
     SIGNAL_PRESENCE,
     SIGNAL_STATE_VALUE,
     SIGNAL_ZONE_PRESENCE,
@@ -69,6 +70,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: LitmusConfigEntry, async
         for cam in hub.cameras
         for s in cam.get("states") or []
         if isinstance(s, dict) and s.get("id")
+    )
+    # Litmus 2.13.0 — a count line's numbers for today, per target and direction (HA utility-meter shape: total since midnight).
+    entities.extend(
+        LitmusLineCountSensor(hub, cam["id"], str(ln["id"]), str(ln.get("name") or ln["id"]), cls, direction)
+        for cam in hub.cameras
+        for ln in cam.get("lines") or []
+        if isinstance(ln, dict) and ln.get("id") and ln.get("count")
+        for cls in ("person", "vehicle", "animal")
+        if cls in (ln.get("targets") or [])
+        for direction in ("in", "out")
     )
     entities.append(LitmusStatusSensor(hub))
     entities.extend(await _stats_entities(hass, entry, hub))
@@ -146,6 +157,56 @@ class LitmusStateSensor(LitmusCameraEntity, SensorEntity):
     @callback
     def _value(self, camera_id: str, def_id: str) -> None:
         if camera_id == self.camera_id and def_id == self.def_id:
+            self.async_write_ha_state()
+
+
+class LitmusLineCountSensor(LitmusCameraEntity, SensorEntity):
+    """How many of one class crossed a count line in one direction today (Litmus 2.13.0; device time zone, back to 0 at midnight).
+
+    state_class total with last_reset = that midnight: the count can also go down by one when the NVR takes back a crossing,
+    which total_increasing would read as a meter reset.
+    """
+
+    _attr_state_class = SensorStateClass.TOTAL
+    _attr_native_unit_of_measurement = UNIT_OBJECTS
+
+    def __init__(self, hub: LitmusHub, camera_id: str, line_id: str, name: str, cls: str, direction: str) -> None:
+        super().__init__(hub, camera_id)
+        self.line_id = line_id
+        self.cls = cls
+        self.direction = direction
+        self._attr_unique_id = unique_id(hub, "line_count", f"{camera_id}_{line_id}_{cls}_{direction}")
+        self._attr_translation_key = f"line_{cls}_{direction}"
+        self._attr_translation_placeholders = {"line": name}
+        self._attr_icon = "mdi:arrow-right-bold-box" if direction == "in" else "mdi:arrow-left-bold-box"
+
+    @property
+    def _line(self) -> dict[str, Any]:
+        return self.hub.line(self.camera_id, self.line_id) or {}
+
+    @property
+    def available(self) -> bool:
+        return super().available and bool(self._line)
+
+    @property
+    def native_value(self) -> int | None:
+        v = (self._line.get(self.direction) or {}).get(self.cls)
+        return int(v) if isinstance(v, (int, float)) else None
+
+    @property
+    def last_reset(self) -> datetime | None:
+        day = self._line.get("day")
+        return datetime.fromtimestamp(day / 1000, tz=timezone.utc) if isinstance(day, (int, float)) and day >= 0 else None
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            async_dispatcher_connect(self.hass, SIGNAL_LINE_COUNT.format(self.hub.entry.entry_id), self._counted)
+        )
+
+    @callback
+    def _counted(self, camera_id: str, line_id: str) -> None:
+        if camera_id == self.camera_id and line_id == self.line_id:
             self.async_write_ha_state()
 
 

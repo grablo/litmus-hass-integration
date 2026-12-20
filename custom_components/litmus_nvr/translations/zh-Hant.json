@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder} 已用"
+      },
+      "line_person_in": {
+        "name": "{line} 人 IN"
+      },
+      "line_person_out": {
+        "name": "{line} 人 OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} 車輛 IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} 車輛 OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} 動物 IN"
+      },
+      "line_animal_out": {
+        "name": "{line} 動物 OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "跌倒",
               "event_loiter": "徘徊",
               "state_specific": "狀態"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} 越線",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

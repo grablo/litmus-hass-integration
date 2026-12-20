@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder} kullanılan"
+      },
+      "line_person_in": {
+        "name": "{line} Kişi IN"
+      },
+      "line_person_out": {
+        "name": "{line} Kişi OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} Araç IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} Araç OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} Hayvan IN"
+      },
+      "line_animal_out": {
+        "name": "{line} Hayvan OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "Düşme",
               "event_loiter": "Oyalanma",
               "state_specific": "Durum"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} Çizgi geçişi",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

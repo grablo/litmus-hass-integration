@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder} 사용량"
+      },
+      "line_person_in": {
+        "name": "{line} 사람 IN"
+      },
+      "line_person_out": {
+        "name": "{line} 사람 OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} 차량 IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} 차량 OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} 동물 IN"
+      },
+      "line_animal_out": {
+        "name": "{line} 동물 OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "쓰러짐",
               "event_loiter": "배회",
               "state_specific": "상태"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} 선 넘기",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

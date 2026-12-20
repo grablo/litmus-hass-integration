@@ -22,7 +22,8 @@ def unique_id(hub: LitmusHub, type_name: str, name: str) -> str:
 
 # unique_id types that exist only while a camera detects that class (person / vehicle / animal / sound, face / plate).
 # "select" is the place-mode select (unique_id `<id>:select:mode`) — gone once every mode is deleted. PTZ presets are `ptz` and follow the camera device.
-PRUNABLE_TYPES = frozenset({"presence", "zone_presence", "count", "zone_count", "recognized_face", "recognized_plate", "state", "select"})
+# "line" / "line_count" are the line crossing event and its counts (Litmus 2.13.0) — gone when the line is deleted or its event / count turned off.
+PRUNABLE_TYPES = frozenset({"presence", "zone_presence", "count", "zone_count", "recognized_face", "recognized_plate", "state", "select", "line", "line_count"})
 
 
 @callback

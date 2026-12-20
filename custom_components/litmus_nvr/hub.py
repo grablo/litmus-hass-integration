@@ -18,7 +18,17 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 
 from .api import LitmusAuthError, LitmusClient, LitmusConnectionError, LitmusError
-from .const import DOMAIN, SIGNAL_EVENT, SIGNAL_IDENTITY, SIGNAL_PRESENCE, SIGNAL_STATE, SIGNAL_STATE_VALUE, SIGNAL_ZONE_PRESENCE
+from .const import (
+    DOMAIN,
+    SIGNAL_EVENT,
+    SIGNAL_IDENTITY,
+    SIGNAL_LINE_COUNT,
+    SIGNAL_LINE_CROSS,
+    SIGNAL_PRESENCE,
+    SIGNAL_STATE,
+    SIGNAL_STATE_VALUE,
+    SIGNAL_ZONE_PRESENCE,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -109,6 +119,23 @@ class LitmusHub:
             if isinstance(s, dict) and s.get("id") == def_id:
                 return s
         return None
+
+    def line(self, camera_id: str, line_id: str) -> dict[str, Any] | None:
+        """One line of a camera (Litmus 2.13.0 `lines`; absent on older NVRs)."""
+        for ln in (self.camera(camera_id) or {}).get("lines") or []:
+            if isinstance(ln, dict) and ln.get("id") == line_id:
+                return ln
+        return None
+
+    def _line_signature(self) -> set[tuple[Any, ...]]:
+        """What the line entities are made from — name, event / count and targets. Today's counts are not part of it."""
+        return {
+            (str(cam.get("id")), str(ln.get("id")), str(ln.get("name")), bool(ln.get("event")), bool(ln.get("count")),
+             tuple(ln.get("targets") or []))
+            for cam in self.state.get("cameras", [])
+            for ln in cam.get("lines") or []
+            if isinstance(ln, dict) and ln.get("id")
+        }
 
     def _state_def_signature(self) -> set[tuple[str, str, str]]:
         return {
@@ -221,6 +248,7 @@ class LitmusHub:
             old_cam_classes = self._camera_class_signature()
             old_zones = self._zone_signature()
             old_state_defs = self._state_def_signature()
+            old_lines = self._line_signature()
             old_has_modes = self.has_modes
             self.state = data.get("data", {})
             self.available = True
@@ -235,6 +263,9 @@ class LitmusHub:
                 self.hass.config_entries.async_schedule_reload(eid)
             elif self._zone_signature() != old_zones and self.cameras_authoritative:
                 # Detection zone added, removed or renamed in Litmus — reload so the zone devices follow (Frigate: zones come from config).
+                self.hass.config_entries.async_schedule_reload(eid)
+            elif self._line_signature() != old_lines and self.cameras_authoritative:
+                # Line added, removed, renamed, or its event / count / targets changed in Litmus (2.13.0) — reload so its entities follow.
                 self.hass.config_entries.async_schedule_reload(eid)
             elif self._state_def_signature() != old_state_defs and self.cameras_authoritative:
                 # State detection added, removed, renamed or moved to another camera in Litmus — reload so its sensor follows.
@@ -279,6 +310,24 @@ class LitmusHub:
             if s is not None and data.get("value") in (s.get("options") or []):
                 s["value"] = data["value"]
                 async_dispatcher_send(self.hass, SIGNAL_STATE_VALUE.format(eid), camera_id, def_id)
+            return
+        if kind == "line_cross":
+            # Litmus 2.13.0 — someone crossed a line whose event is on (direction and class already filtered by the line).
+            async_dispatcher_send(
+                self.hass, SIGNAL_LINE_CROSS.format(eid), str(data.get("camera")), str(data.get("id")),
+                str(data.get("dir")), str(data.get("class")),
+            )
+            return
+        if kind == "line_count":
+            # Litmus 2.13.0 — a count line's numbers for today (device time zone; back to 0 at midnight).
+            camera_id, line_id = str(data.get("camera")), str(data.get("id"))
+            ln = self.line(camera_id, line_id)
+            if ln is not None:
+                ln["in"] = data.get("in") or {}
+                ln["out"] = data.get("out") or {}
+                if data.get("day") is not None:
+                    ln["day"] = data.get("day")
+                async_dispatcher_send(self.hass, SIGNAL_LINE_COUNT.format(eid), camera_id, line_id)
             return
         if kind == "event":
             event = data.get("event") or {}

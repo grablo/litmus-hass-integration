@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder} usado"
+      },
+      "line_person_in": {
+        "name": "{line} Persona IN"
+      },
+      "line_person_out": {
+        "name": "{line} Persona OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} Vehículo IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} Vehículo OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} Animal IN"
+      },
+      "line_animal_out": {
+        "name": "{line} Animal OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "Caída",
               "event_loiter": "Merodeo",
               "state_specific": "Estado"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} Cruce de línea",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

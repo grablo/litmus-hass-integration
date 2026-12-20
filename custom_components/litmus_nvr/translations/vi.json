@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder} đã dùng"
+      },
+      "line_person_in": {
+        "name": "{line} Người IN"
+      },
+      "line_person_out": {
+        "name": "{line} Người OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} Phương tiện IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} Phương tiện OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} Động vật IN"
+      },
+      "line_animal_out": {
+        "name": "{line} Động vật OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "Té ngã",
               "event_loiter": "Lảng vảng",
               "state_specific": "Trạng thái"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} Vượt đường kẻ",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

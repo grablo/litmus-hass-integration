@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder} usado"
+      },
+      "line_person_in": {
+        "name": "{line} Pessoa IN"
+      },
+      "line_person_out": {
+        "name": "{line} Pessoa OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} Veículo IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} Veículo OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} Animal IN"
+      },
+      "line_animal_out": {
+        "name": "{line} Animal OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "Queda",
               "event_loiter": "Permanência prolongada",
               "state_specific": "Estado"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} Cruzamento de linha",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

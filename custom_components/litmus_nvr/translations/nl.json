@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder} gebruikt"
+      },
+      "line_person_in": {
+        "name": "{line} Persoon IN"
+      },
+      "line_person_out": {
+        "name": "{line} Persoon OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} Voertuig IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} Voertuig OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} Dier IN"
+      },
+      "line_animal_out": {
+        "name": "{line} Dier OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "Val",
               "event_loiter": "Rondhangen",
               "state_specific": "Status"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} Lijnoverschrijding",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

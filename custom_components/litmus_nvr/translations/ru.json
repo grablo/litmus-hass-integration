@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder}: занято"
+      },
+      "line_person_in": {
+        "name": "{line} Человек IN"
+      },
+      "line_person_out": {
+        "name": "{line} Человек OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} Автомобиль IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} Автомобиль OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} Животное IN"
+      },
+      "line_animal_out": {
+        "name": "{line} Животное OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "Падение",
               "event_loiter": "Длительное пребывание",
               "state_specific": "Состояние"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} Пересечение линии",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

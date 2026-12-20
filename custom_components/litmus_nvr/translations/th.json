@@ -162,6 +162,24 @@
       },
       "storage_used": {
         "name": "{folder} ที่ใช้ไป"
+      },
+      "line_person_in": {
+        "name": "{line} บุคคล IN"
+      },
+      "line_person_out": {
+        "name": "{line} บุคคล OUT"
+      },
+      "line_vehicle_in": {
+        "name": "{line} ยานพาหนะ IN"
+      },
+      "line_vehicle_out": {
+        "name": "{line} ยานพาหนะ OUT"
+      },
+      "line_animal_in": {
+        "name": "{line} สัตว์ IN"
+      },
+      "line_animal_out": {
+        "name": "{line} สัตว์ OUT"
       }
     },
     "event": {
@@ -188,6 +206,17 @@
               "event_fall": "ล้ม",
               "event_loiter": "ป้วนเปี้ยน",
               "state_specific": "สถานะ"
+            }
+          }
+        }
+      },
+      "line_crossing": {
+        "name": "{line} การข้ามเส้น",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "in": "IN",
+              "out": "OUT"
             }
           }
         }

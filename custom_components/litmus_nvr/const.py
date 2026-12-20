@@ -55,4 +55,7 @@ SIGNAL_PRESENCE = DOMAIN + "_presence_{}"
 SIGNAL_ZONE_PRESENCE = DOMAIN + "_zone_presence_{}"
 SIGNAL_IDENTITY = DOMAIN + "_identity_{}"
 SIGNAL_STATE_VALUE = DOMAIN + "_state_value_{}"
+# Litmus 2.13.0 line crossing — a crossing (camera, line id, direction, class) and a line's count for today (camera, line id).
+SIGNAL_LINE_CROSS = DOMAIN + "_line_cross_{}"
+SIGNAL_LINE_COUNT = DOMAIN + "_line_count_{}"
 SIGNAL_EVENT = DOMAIN + "_event_{}"
