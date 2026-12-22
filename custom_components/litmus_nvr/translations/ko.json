@@ -211,7 +211,7 @@
         }
       },
       "line_crossing": {
-        "name": "{line} 선 넘기",
+        "name": "{line} 라인 크로싱",
         "state_attributes": {
           "event_type": {
             "state": {
